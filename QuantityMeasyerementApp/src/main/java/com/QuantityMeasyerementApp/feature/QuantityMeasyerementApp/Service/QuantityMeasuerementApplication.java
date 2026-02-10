@@ -1,5 +1,9 @@
 package com.QuantityMeasyerementApp.feature.QuantityMeasyerementApp.Service;
 
+import com.QuantityMeasyerementApp.feature.QuantityMeasyerementApp.Entity.Length;
+
+import java.util.Objects;
+
 public class QuantityMeasuerementApplication {
     public static class Feet {
         private final double value;
@@ -33,33 +37,53 @@ public class QuantityMeasuerementApplication {
 
     }
 
+    public static boolean demonstrateLengthEquality(Length l1, Length l2) {
+        return l1.equals(l2);
+    }
 
     public static void demonstrateFeetEquality() {
-        Feet f1 = new Feet(1.0);
-        Feet f2 = new Feet(1.0);
-        System.out.println("Result for demonstrateFeetEquality -->"+f1.equals(f2));
+        Length f1 = new Length(1.0, Length.LengthUnit.FEET);
+        Length f2 = new Length(1.0,Length.LengthUnit.FEET);
+        System.out.println("Result for demonstrateFeetEquality --> "+f1.equals(f2));
     }
 
     public static void demonstrateInchesEquality() {
-        Inches i1 = new Inches(1.0);
-        Inches i2 = new Inches(1.0);
-        System.out.println("Result for demonstrateInchesEquality -->"+i1.equals(i2));
+        Length i1 = new Length(1.0, Length.LengthUnit.INCHES);
+        Length i2 = new Length(1.0,Length.LengthUnit.INCHES);
+        System.out.println("Result for demonstrateInchesEquality --> "+i1.equals(i2));
+    }
+
+    public static void demonstrateFeetInchesComparison() {
+        Length i1 = new Length(12.0, Length.LengthUnit.INCHES);
+        Length f1 = new Length(1.0, Length.LengthUnit.FEET);
+        System.out.println("Result for demonstrateInchesEquality --> "+i1.equals(f1));
     }
 
     public static void main(String[] args) {
 
-
-
         //UG!
-        Feet length1 = new Feet(19d);
+        /*Feet length1 = new Feet(19d);
         Feet length2 = new Feet(19d);
-        System.out.println("Result --> "+length1.equals(length2));
+        System.out.println("Result --> "+length1.equals(length2));*/
 
 
-        /*SpringApplication.run(QuantityMeasyerementAppApplication.class, args);*/
+
         //UG2
+		/*demonstrateFeetEquality();
+		demonstrateInchesEquality();*/
+
+        //UG3
+        Length l1 = new Length(1.0d, Length.LengthUnit.FEET);
+        Length l2 = new Length(12.0d, Length.LengthUnit.INCHES);
+        System.out.println("Are length Equal ? "+l1.equals(l2));
+
+
+        //UG3
+        demonstrateLengthEquality(l1,l2);
 		demonstrateFeetEquality();
 		demonstrateInchesEquality();
+        demonstrateFeetInchesComparison();
+
 
     }
 }

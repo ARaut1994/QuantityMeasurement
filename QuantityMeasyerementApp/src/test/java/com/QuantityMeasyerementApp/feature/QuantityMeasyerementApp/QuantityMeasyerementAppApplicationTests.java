@@ -1,5 +1,6 @@
 package com.QuantityMeasyerementApp.feature.QuantityMeasyerementApp;
 
+import com.QuantityMeasyerementApp.feature.QuantityMeasyerementApp.Entity.Length;
 import com.QuantityMeasyerementApp.feature.QuantityMeasyerementApp.Service.QuantityMeasuerementApplication;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -80,5 +81,48 @@ class QuantityMeasuerementApplicationTests {
 
 		System.out.println("Result for testInchesEquality_SameReference -->"+i1.equals(i1));
 	}
+
+	@Test
+	public void testFeetEquality() {
+		Length f1 = new Length(1.0, Length.LengthUnit.FEET);
+		Length f2 = new Length(1.0,Length.LengthUnit.FEET);
+		System.out.println("Result of testFeetEquality --> "+f1.equals(f2));
+	}
+
+	@Test
+	public void testInchesEquality(){
+		Length i1 = new Length(1.0, Length.LengthUnit.INCHES);
+		Length i2 = new Length(1.0,Length.LengthUnit.INCHES);
+		System.out.println("Result of testInchesEquality --> "+i1.equals(i2));
+	}
+
+	@Test
+	public void testFeetInchesComparison() {
+		Length i1 = new Length(12.0, Length.LengthUnit.INCHES);
+		Length f1 = new Length(1.0, Length.LengthUnit.FEET);
+		System.out.println("Result for demonstrateInchesEquality --> "+i1.equals(f1));
+	}
+
+	@Test
+	public void testFeetInEquality(){
+		Length f1 = new Length(11.0, Length.LengthUnit.FEET);
+		Length f2 = new Length(1.0,Length.LengthUnit.FEET);
+		System.out.println("Result of testFeetEquality --> "+f1.equals(f2));
+	}
+
+	@Test
+	public void testInchesInEquality(){
+		Length i1 = new Length(19.0, Length.LengthUnit.INCHES);
+		Length i2 = new Length(15.0,Length.LengthUnit.INCHES);
+		System.out.println("Result for testInchesInEquality --> "+i1.equals(i2));
+	}
+
+	@Test
+	public void testCrossUnitInEquality() {
+		Length i1 = new Length(1.0, Length.LengthUnit.FEET);
+		Length i2 = new Length(15.0,Length.LengthUnit.INCHES);
+		System.out.println("Result for testCrossUnitInEquality --> "+i1.equals(i2));
+	}
+
 
 }

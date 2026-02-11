@@ -37,12 +37,33 @@ public class Length {
     }
 
     @Override
+    public String toString() {
+        return "Length { " +
+                "value=" + value +
+                ", unit=" + unit +
+                '}';
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         if(this == o) return true;
         Length length = (Length) o;
         return this.compare((Length) o);
     }
+
+    public Length convertTo(LengthUnit targatUnit) {
+        if(targatUnit == null) {
+            throw new IllegalArgumentException("Targate unit is required");
+        }
+        Length l1 = new Length(this.value, this.unit);
+
+        double baseUnit = l1.convertToBaseUnit();
+        return new Length(Math.round(baseUnit / targatUnit.getConversionFactor() * 100.0) / 100.0, targatUnit);
+
+    }
+
+
 
     public static void main(String[] args) {
         //UG3
@@ -59,6 +80,23 @@ public class Length {
         Length l5 = new Length(100.0d, LengthUnit.CENTIMETERS);
         Length l6 = new Length(39.3701d, Length.LengthUnit.INCHES);
         System.out.println("Are length Equal ? "+l5.equals(l6));
+
+        Length l7 = new Length(1.0, LengthUnit.FEET);
+        System.out.println(l7 + " --> "+l7.convertTo(LengthUnit.INCHES));
+
+        Length l8 = new Length(3.0,LengthUnit.YARDS);
+        System.out.println(l8 + " --> "+l8.convertTo(LengthUnit.FEET));
+
+        Length l9 = new Length(36.0,LengthUnit.INCHES);
+        System.out.println(l9+ " --> "+l9.convertTo(LengthUnit.YARDS));
+
+        Length l10 = new Length(1.0,LengthUnit.CENTIMETERS);
+        System.out.println(l10+ " --> "+l10.convertTo(LengthUnit.INCHES));
+
+        Length l11 = new Length(0.0,LengthUnit.FEET);
+        System.out.println(l11+ " --> "+l11.convertTo(LengthUnit.INCHES));
+
+
     }
 
 }

@@ -199,6 +199,58 @@ class QuantityMeasuerementApplicationTests {
 		System.out.println("Result for testEquality_YardWithNullValue --> "+new Length(1.0, Length.LengthUnit.YARDS).equals(null));
 	}
 
+	@Test
+	public void testConversion_FeetToInches(){
+		Length l1 = new Length(1.0, Length.LengthUnit.FEET);
+		System.out.println(l1+ " --> "+l1.convertTo(Length.LengthUnit.INCHES));
+	}
 
+	@Test
+	public void testConversion_InchesToFeet(){
+		Length l1 = new Length(24.0, Length.LengthUnit.INCHES);
+		System.out.println(l1+ " --> "+l1.convertTo(Length.LengthUnit.FEET));
+	}
+
+	@Test
+	public void testConversion_YardsToInches(){
+		Length l1 = new Length(1.0, Length.LengthUnit.YARDS);
+		System.out.println(l1+ " --> "+l1.convertTo(Length.LengthUnit.INCHES));
+	}
+
+	@Test
+	public void testConversion_InchesToYard(){
+		Length l1 = new Length(72.0, Length.LengthUnit.INCHES);
+		System.out.println(l1+ " --> "+l1.convertTo(Length.LengthUnit.YARDS));
+	}
+
+	@Test
+	public void testConversion_CentimeterToInches(){
+		Length l1 = new Length(2.54, Length.LengthUnit.CENTIMETERS);
+		System.out.println(l1+ " --> "+l1.convertTo(Length.LengthUnit.INCHES));
+	}
+
+	@Test
+	public void testConversion_FeetToYard(){
+		Length l1 = new Length(6.0, Length.LengthUnit.FEET);
+		System.out.println(l1+ " --> "+l1.convertTo(Length.LengthUnit.YARDS));
+	}
+
+	@Test
+	public void testConversion_ZeroValue(){
+		Length l1 = new Length(0.0, Length.LengthUnit.FEET);
+		System.out.println(l1+ " --> "+l1.convertTo(Length.LengthUnit.INCHES));
+	}
+
+	@Test
+	public void testConversion_NegativeValue(){
+		Length l1 = new Length(-1.0, Length.LengthUnit.FEET);
+		System.out.println(l1+ " --> "+l1.convertTo(Length.LengthUnit.INCHES));
+	}
+
+	@Test
+	public void testConversion_InvalidUnit(){
+		Length l1 = new Length(-1.0, Length.LengthUnit.FEET);
+		System.out.println(l1+ " --> "+l1.convertTo(null));
+	}
 
 }

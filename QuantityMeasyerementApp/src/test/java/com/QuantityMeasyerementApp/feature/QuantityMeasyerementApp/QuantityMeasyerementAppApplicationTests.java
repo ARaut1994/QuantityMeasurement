@@ -125,4 +125,80 @@ class QuantityMeasuerementApplicationTests {
 	}
 
 
+
+	@Test
+	public void testYardsEquality_SameValue(){
+		Length i1 = new Length(1.0, Length.LengthUnit.YARDS);
+		Length i2 = new Length(1.0,Length.LengthUnit.YARDS);
+		System.out.println("Result for testYardsEquality_SameValue --> "+i1.equals(i2));
+	}
+
+	@Test
+	public void testYardsInEquality_DifferentClass(){
+		Length i1 = new Length(1.0, Length.LengthUnit.YARDS);
+		Length i2 = new Length(15.0,Length.LengthUnit.YARDS);
+		System.out.println("Result for testYardsInEquality_DifferentClass --> "+i1.equals(i2));
+	}
+
+	@Test
+	public void testYardsToFeet_EquivalentValue(){
+		Length l1 = new Length(1.0, Length.LengthUnit.YARDS);
+		Length l2 = new Length(3.0,Length.LengthUnit.FEET);
+		System.out.println("Result for testYardsToFeet_EquivalentValue --> "+l1.equals(l2));
+	}
+
+	@Test
+	public void testFeetToYards_EquivalentValue(){
+		Length l1 = new Length(3.0,Length.LengthUnit.FEET);
+		Length l2 = new Length(1.0, Length.LengthUnit.YARDS);
+		System.out.println("Result for testFeetToYards_EquivalentValue --> "+l1.equals(l2));
+	}
+
+	@Test
+	public void testYardsToInches_EquivalentValue(){
+		Length l2 = new Length(1.0, Length.LengthUnit.YARDS);
+		Length l1 = new Length(36.0,Length.LengthUnit.INCHES);
+		System.out.println("Result for testYardsToInches_EquivalentValue --> "+l1.equals(l2));
+	}
+
+	@Test
+	public void testInchesToYards_EquivalentValue(){
+		Length l2 = new Length(1.0, Length.LengthUnit.YARDS);
+		Length l1 = new Length(36.0,Length.LengthUnit.INCHES);
+		System.out.println("Result for testYardsToInches_EquivalentValue --> "+l1.equals(l2));
+	}
+
+	@Test
+	public void testYardsToFeet_NonEquivalentValue(){
+		Length l2 = new Length(1.0, Length.LengthUnit.YARDS);
+		Length l1 = new Length(2.0,Length.LengthUnit.FEET);
+		System.out.println("Result for testYardsToFeet_NonEquivalentValue --> "+l1.equals(l2));
+	}
+
+	@Test
+	public void testCentimeterToInches_EquivalentValue(){
+		Length l2 = new Length(1.0, Length.LengthUnit.YARDS);
+		Length l1 = new Length(36.0,Length.LengthUnit.INCHES);
+		System.out.println("Result for testCentimeterToInches_EquivalentValue --> "+l1.equals(l2));
+	}
+
+	@Test
+	public void testCentimeterToFeet_EquivalentValue(){
+		Length l2 = new Length(1.0, Length.LengthUnit.YARDS);
+		Length l1 = new Length(36.0,Length.LengthUnit.INCHES);
+		System.out.println("Result for testCentimeterToFeet_EquivalentValue --> "+l1.equals(l2));
+	}
+
+	@Test
+	public void testCentimeterToFeet_EquivalentValue_MultiUnit(){
+		System.out.println("Result for testCentimeterToFeet_EquivalentValue_MultiUnit --> "+new Length(36.0, Length.LengthUnit.INCHES).equals(new Length(1.0, Length.LengthUnit.YARDS)));
+	}
+
+	@Test
+	public void testEquality_YardWithNullValue(){
+		System.out.println("Result for testEquality_YardWithNullValue --> "+new Length(1.0, Length.LengthUnit.YARDS).equals(null));
+	}
+
+
+
 }

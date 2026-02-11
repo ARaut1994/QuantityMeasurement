@@ -6,7 +6,7 @@ public class Length {
 
 
     public enum LengthUnit {
-        FEET(12.0d),     INCHES(1.0d);
+        FEET(12.0d),     INCHES(1.0d), YARDS(36.0d), CENTIMETERS(0.393701);
 
         private final double conversionFactor;
 
@@ -49,6 +49,16 @@ public class Length {
         Length l1 = new Length(1.0d, Length.LengthUnit.FEET);
         Length l2 = new Length(12.0d, Length.LengthUnit.INCHES);
         System.out.println("Are length Equal ? "+l1.equals(l2));
+
+
+        Length l3 = new Length(1.0d, LengthUnit.YARDS);
+        Length l4 = new Length(36.0d, Length.LengthUnit.INCHES);
+        System.out.println("Are length Equal ? "+l3.equals(l4));
+
+
+        Length l5 = new Length(100.0d, LengthUnit.CENTIMETERS);
+        Length l6 = new Length(39.3701d, Length.LengthUnit.INCHES);
+        System.out.println("Are length Equal ? "+l5.equals(l6));
     }
 
 }

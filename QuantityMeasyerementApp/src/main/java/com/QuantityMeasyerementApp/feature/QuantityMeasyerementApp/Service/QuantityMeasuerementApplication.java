@@ -63,6 +63,10 @@ public class QuantityMeasuerementApplication {
         System.out.println("Result for demonstrateLengthComparison --> "+l1.equals(l2));
     }
 
+    public static Length demonstrateLengthAddition(Length l1, Length l2){
+        return l1.convertFromBaseToTargateUnit(l2);
+    }
+
     public static void main(String[] args) {
 
         //UG!
@@ -88,12 +92,14 @@ public class QuantityMeasuerementApplication {
 		demonstrateInchesEquality();
         demonstrateFeetInchesComparison();
 
-
+        //UG5
         demonstrateLengthComparison(new Length(1.0d,Length.LengthUnit.FEET),new Length(12.0d, Length.LengthUnit.INCHES));
         demonstrateLengthComparison(new Length(1.0d,Length.LengthUnit.YARDS),new Length(36.0d, Length.LengthUnit.INCHES));
         demonstrateLengthComparison(new Length(100.0d,Length.LengthUnit.CENTIMETERS),new Length(39.3701d, Length.LengthUnit.INCHES));
         demonstrateLengthComparison(new Length(1.0d,Length.LengthUnit.CENTIMETERS),new Length(0.393701d, Length.LengthUnit.INCHES));
 
+        //UG6
+        System.out.println("Result --> "+demonstrateLengthAddition(new Length(1.0d,Length.LengthUnit.FEET),new Length(2.0d,Length.LengthUnit.FEET)));
 
     }
 }

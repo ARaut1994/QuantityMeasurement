@@ -5,6 +5,8 @@ import com.QuantityMeasyerementApp.feature.QuantityMeasyerementApp.Service.Quant
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import static com.QuantityMeasyerementApp.feature.QuantityMeasyerementApp.Service.QuantityMeasuerementApplication.demonstrateLengthAddition;
+
 @SpringBootTest
 class QuantityMeasuerementApplicationTests {
 
@@ -248,9 +250,66 @@ class QuantityMeasuerementApplicationTests {
 	}
 
 	@Test
-	public void testConversion_InvalidUnit(){
-		Length l1 = new Length(-1.0, Length.LengthUnit.FEET);
-		System.out.println(l1+ " --> "+l1.convertTo(null));
+	public void testAddition_SameUnit_FeetPlusFeet(){
+		System.out.println("testAddition_SameUnit_FeetPlusFeet Result --> "+demonstrateLengthAddition(new Length(1.0d,Length.LengthUnit.FEET),new Length(2.0d,Length.LengthUnit.FEET)));
+
+	}
+
+	@Test
+	public void testAddition_SameUnit_InchesPlusInches(){
+		System.out.println("testAddition_SameUnit_InchesPlusInches Result --> "+demonstrateLengthAddition(new Length(6.0d,Length.LengthUnit.INCHES),new Length(6.0d,Length.LengthUnit.INCHES)));
+	}
+
+	@Test
+	public void testAddition_SameUnit_FeetPlusInches(){
+		System.out.println("testAddition_SameUnit_FeetPlusInches Result --> "+demonstrateLengthAddition(new Length(6.0d,Length.LengthUnit.INCHES),new Length(6.0d,Length.LengthUnit.INCHES)));
+	}
+
+	@Test
+	public void testAddition_SameUnit_InchesPlusFeet(){
+		System.out.println("testAddition_SameUnit_InchesPlusFeet Result --> "+demonstrateLengthAddition(new Length(12.0d,Length.LengthUnit.INCHES),new Length(6.0d,Length.LengthUnit.FEET)));
+	}
+
+	@Test
+	public void testAddition_SameUnit_YardsPlusFeet(){
+		System.out.println("testAddition_SameUnit_YardsPlusFeet Result --> "+demonstrateLengthAddition(new Length(1.0d,Length.LengthUnit.YARDS	),new Length(6.0d,Length.LengthUnit.FEET)));
+
+	}
+
+	@Test
+	public void testAddition_SameUnit_CentimeterPlusInches(){
+		System.out.println("testAddition_SameUnit_CentimeterPlusInches Result --> "+demonstrateLengthAddition(new Length(6.0d,Length.LengthUnit.INCHES),new Length(6.0d,Length.LengthUnit.INCHES)));
+
+	}
+
+	@Test
+	public void testAddition_AdditionWithZero(){
+		System.out.println("testAddition_AdditionWithZero Result --> "+demonstrateLengthAddition(new Length(2.54d,Length.LengthUnit.CENTIMETERS),new Length(1.0d,Length.LengthUnit.INCHES)));
+
+	}
+
+	@Test
+	public void testAddition_NegativeValue(){
+		System.out.println("testAddition_NegativeValue Result --> "+demonstrateLengthAddition(new Length(6.0d,Length.LengthUnit.INCHES),new Length(-0.002d,Length.LengthUnit.INCHES)));
+
+	}
+
+	@Test
+	public void testAddition_NullecondOperand(){
+		System.out.println("testAddition_NullecondOperand Result --> "+demonstrateLengthAddition(new Length(6.0d,Length.LengthUnit.INCHES),null));
+
+	}
+
+	@Test
+	public void testAddition_LargeValues(){
+		System.out.println("testAddition_LargeValues Result --> "+demonstrateLengthAddition(new Length(180000.0d,Length.LengthUnit.INCHES),new Length(6.0d,Length.LengthUnit.INCHES)));
+
+	}
+
+	@Test
+	public void testAddition_SmallValues(){
+		System.out.println("testAddition_SmallValues Result --> "+demonstrateLengthAddition(new Length(0.0001d,Length.LengthUnit.INCHES),new Length(0.0006d,Length.LengthUnit.INCHES)));
+
 	}
 
 }

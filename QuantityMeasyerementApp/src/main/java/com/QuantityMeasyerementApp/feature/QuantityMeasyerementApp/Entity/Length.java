@@ -63,7 +63,15 @@ public class Length {
 
     }
 
+    public Length convertFromBaseToTargateUnit(Length targat) {
+        if(targat == null) {
+            throw new IllegalArgumentException("Targate unit is required");
+        }
 
+        double baseInch  = this.convertToBaseUnit() + targat.convertToBaseUnit();
+        Length l1 = new Length(baseInch, LengthUnit.INCHES);
+        return l1.convertTo(this.unit);
+    }
 
     public static void main(String[] args) {
         //UG3

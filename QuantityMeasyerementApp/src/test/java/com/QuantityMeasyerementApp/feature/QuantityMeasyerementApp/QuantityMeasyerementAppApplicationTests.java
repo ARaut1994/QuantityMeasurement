@@ -312,4 +312,98 @@ class QuantityMeasuerementApplicationTests {
 
 	}
 
+	@Test
+	public void testAddition_ExplicitTargateUnit_Feet(){
+		Length l1 = new Length(1.0, Length.LengthUnit.FEET);
+		Length l2 = new Length(12.0, Length.LengthUnit.INCHES);
+		System.out.println("UG7 --> Test 1 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.FEET));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_Inches(){
+		Length l1 = new Length(1.0, Length.LengthUnit.FEET);
+		Length l2 = new Length(12.0, Length.LengthUnit.INCHES);
+		System.out.println("UG7 --> Test 2 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.YARDS));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_Yards(){
+		Length l1 = new Length(1.0, Length.LengthUnit.FEET);
+		Length l2 = new Length(12.0, Length.LengthUnit.INCHES);
+		System.out.println("UG7 --> Test 3 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.YARDS));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_Centimeter(){
+		Length l1 = new Length(1.0, Length.LengthUnit.INCHES);
+		Length l2 = new Length(1.0, Length.LengthUnit.INCHES);
+		System.out.println("UG7 --> Test 4 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.CENTIMETERS));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_SameAsFirstOP(){
+		Length l1 = new Length(2.0, Length.LengthUnit.YARDS);
+		Length l2 = new Length(3.0, Length.LengthUnit.FEET	);
+		System.out.println("UG7 --> Test 5 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.YARDS));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_SameAsSecondOP(){
+		Length l1 = new Length(2.0, Length.LengthUnit.YARDS);
+		Length l2 = new Length(3.0, Length.LengthUnit.FEET);
+		System.out.println("UG7 --> Test 6 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.FEET));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_Commutativity(){
+		Length l1 = new Length(1.0, Length.LengthUnit.FEET);
+		Length l2 = new Length(12.0, Length.LengthUnit.INCHES);
+		System.out.println("UG7 --> Test 9 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.YARDS));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_WithZero(){
+		Length l1 = new Length(5.0, Length.LengthUnit.FEET);
+		Length l2 = new Length(0.0, Length.LengthUnit.INCHES);
+		System.out.println("UG7 --> Test 10 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.YARDS));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_NegativeValues(){
+		Length l1 = new Length(5.0, Length.LengthUnit.FEET);
+		Length l2 = new Length(0.0, Length.LengthUnit.FEET);
+		System.out.println("UG7 --> Test 11 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.INCHES));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_NullTargateUnit(){
+		Length l1 = new Length(5.0, Length.LengthUnit.FEET);
+		Length l2 = new Length(-2.0, Length.LengthUnit.INCHES);
+		System.out.println("UG7 --> Test 12 --> "+demonstrateLengthAddition(l1,l2, null));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_LargeToSmallscale(){
+		Length l1 = new Length(1000.0, Length.LengthUnit.FEET);
+		Length l2 = new Length(500.0, Length.LengthUnit.FEET);
+		System.out.println("UG7 --> Test 13 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.INCHES));
+	}
+
+	@Test
+	public void testAddition_ExplicitTargateUnit_SmallToLargescale(){
+		Length l1 = new Length(12.0, Length.LengthUnit.INCHES);
+		Length l2 = new Length(12.0, Length.LengthUnit.INCHES);
+		System.out.println("UG7 --> Test 13 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.YARDS));
+	}
+
+	/*@Test
+	public void testAddition_ExplicitTargateUnit_PrecisionTolerance(){
+		Length l1 = new Length(5.0, Length.LengthUnit.FEET);
+		Length l2 = new Length(0.0, Length.LengthUnit.INCHES);
+		System.out.println("UG7 --> Test 14 --> "+demonstrateLengthAddition(l1,l2, Length.LengthUnit.YARDS));
+	}
+*/
+
+
+
 }

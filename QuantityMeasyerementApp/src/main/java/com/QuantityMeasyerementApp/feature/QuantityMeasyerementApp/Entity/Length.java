@@ -19,12 +19,23 @@ public class Length {
         }
     }
 
+
+
     public Length (double value,LengthUnit unit) {
+
+        if (unit == null){
+            throw new IllegalArgumentException("For Targat Unit not null value expected");
+        }
+
+        if(Double.isNaN(value) || Double.isInfinite(value)){
+            throw new IllegalArgumentException("Float Value expected");
+        }
+
         this.unit = unit;
         this.value = value;
     }
 
-    private double convertToBaseUnit(){
+    public double convertToBaseUnit(){
         return this.value * unit.getConversionFactor();
     }
 
@@ -45,12 +56,19 @@ public class Length {
     }
 
     @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         if(this == o) return true;
         Length length = (Length) o;
         return this.compare((Length) o);
     }
+
+
 
     public Length convertTo(LengthUnit targatUnit) {
         if(targatUnit == null) {
@@ -71,6 +89,29 @@ public class Length {
         double baseInch  = this.convertToBaseUnit() + targat.convertToBaseUnit();
         Length l1 = new Length(baseInch, LengthUnit.INCHES);
         return l1.convertTo(this.unit);
+    }
+
+    public Length convertFromBaseToTargateUnit(Length targat, LengthUnit targetUnit) {
+        if(targat == null) {
+            throw new IllegalArgumentException("Targate unit is required");
+        }
+
+        double baseInch  = this.convertToBaseUnit() + targat.convertToBaseUnit();
+        Length l1 = new Length(baseInch, LengthUnit.INCHES);
+        return l1.convertTo(targetUnit);
+    }
+
+    private Length addAndConvert(Length length, LengthUnit targetUnit){
+        if(targetUnit == null){
+            throw new IllegalArgumentException("Target unit should not be null");
+        }
+
+        double baseUnit  = this.convertToBaseUnit() + length.convertToBaseUnit();
+        return  convertFromBaseToTargetUnit(baseUnit, targetUnit);
+    }
+
+    public Length convertFromBaseToTargetUnit(double baseUnit, LengthUnit targetUnit){
+        return new Length(Math.round(baseUnit / targetUnit.getConversionFactor() * 100.0) / 100.0, targetUnit);
     }
 
     public static void main(String[] args) {
